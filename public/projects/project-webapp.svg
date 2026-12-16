@@ -1,0 +1,41 @@
+<svg width="800" height="500" viewBox="0 0 800 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#EFF3FA"/>
+  <circle cx="670" cy="410" r="170" fill="#1F6FEB" fill-opacity="0.08"/>
+  <circle cx="140" cy="95" r="140" fill="#7638E8" fill-opacity="0.06"/>
+  <rect x="36" y="34" width="728" height="432" rx="18" fill="#FFFFFF" stroke="#DCE2EE" stroke-width="1.5"/>
+  <!-- Sidebar -->
+  <rect x="36" y="34" width="164" height="432" rx="18" fill="#11182C"/>
+  <rect x="58" y="60" width="96" height="18" rx="6" fill="#1F6FEB"/>
+  <rect x="58" y="106" width="120" height="30" rx="8" fill="#1F6FEB" fill-opacity="0.22" stroke="#1F6FEB" stroke-opacity="0.45"/>
+  <rect x="58" y="148" width="112" height="26" rx="7" fill="#FFFFFF" fill-opacity="0.08"/>
+  <rect x="58" y="186" width="112" height="26" rx="7" fill="#FFFFFF" fill-opacity="0.08"/>
+  <rect x="58" y="224" width="112" height="26" rx="7" fill="#FFFFFF" fill-opacity="0.08"/>
+  <rect x="58" y="262" width="112" height="26" rx="7" fill="#FFFFFF" fill-opacity="0.08"/>
+  <!-- Top Bar -->
+  <rect x="224" y="54" width="220" height="24" rx="7" fill="#EFF3FA"/>
+  <rect x="646" y="54" width="94" height="24" rx="12" fill="#1F6FEB"/>
+  <!-- Metric Tiles -->
+  <rect x="224" y="98" width="162" height="84" rx="12" fill="#FBFBFE" stroke="#DCE2EE"/>
+  <rect x="242" y="116" width="64" height="8" rx="4" fill="#9AA4B8"/>
+  <rect x="242" y="136" width="92" height="22" rx="6" fill="#1F6FEB"/>
+
+  <rect x="402" y="98" width="162" height="84" rx="12" fill="#FBFBFE" stroke="#DCE2EE"/>
+  <rect x="420" y="116" width="64" height="8" rx="4" fill="#9AA4B8"/>
+  <rect x="420" y="136" width="92" height="22" rx="6" fill="#11182C"/>
+
+  <rect x="580" y="98" width="160" height="84" rx="12" fill="#FBFBFE" stroke="#DCE2EE"/>
+  <rect x="598" y="116" width="64" height="8" rx="4" fill="#9AA4B8"/>
+  <rect x="598" y="136" width="92" height="22" rx="6" fill="#7638E8"/>
+  <!-- Pipeline Chart Card -->
+  <rect x="224" y="200" width="340" height="240" rx="12" fill="#FBFBFE" stroke="#DCE2EE"/>
+  <path d="M248 390 L300 340 L356 358 L412 292 L476 312 L540 246" stroke="#1F6FEB" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M248 408 L300 382 L356 392 L412 346 L476 356 L540 304" stroke="#7638E8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.85"/>
+  <circle cx="412" cy="292" r="5" fill="#1F6FEB"/>
+  <circle cx="540" cy="246" r="6" fill="#1F6FEB"/>
+  <!-- Activity List -->
+  <rect x="580" y="200" width="160" height="240" rx="12" fill="#FBFBFE" stroke="#DCE2EE"/>
+  <rect x="598" y="222" width="124" height="38" rx="8" fill="#FFFFFF" stroke="#DCE2EE"/>
+  <rect x="598" y="272" width="124" height="38" rx="8" fill="#FFFFFF" stroke="#DCE2EE"/>
+  <rect x="598" y="322" width="124" height="38" rx="8" fill="#FFFFFF" stroke="#DCE2EE"/>
+  <rect x="598" y="372" width="124" height="38" rx="8" fill="#FFFFFF" stroke="#DCE2EE"/>
+</svg>

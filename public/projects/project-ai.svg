@@ -1,0 +1,44 @@
+<svg width="800" height="500" viewBox="0 0 800 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="ai-flow-light" x1="160" y1="250" x2="640" y2="250" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1F6FEB"/>
+      <stop offset="100%" stop-color="#7638E8"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="#EFF3FA"/>
+  <circle cx="220" cy="140" r="150" fill="#1F6FEB" fill-opacity="0.07"/>
+  <circle cx="580" cy="360" r="160" fill="#7638E8" fill-opacity="0.08"/>
+  <rect x="44" y="38" width="712" height="424" rx="18" fill="#FFFFFF" stroke="#DCE2EE" stroke-width="1.5"/>
+  <!-- Grid Lines -->
+  <path d="M44 140 H756 M44 240 H756 M44 340 H756 M220 38 V462 M400 38 V462 M580 38 V462" stroke="#DCE2EE" stroke-opacity="0.55"/>
+  <!-- Connecting Curves -->
+  <path d="M222 180 C290 180, 290 250, 344 250" stroke="#1F6FEB" stroke-width="2.5"/>
+  <path d="M222 320 C290 320, 290 250, 344 250" stroke="#1F6FEB" stroke-width="2.5" stroke-opacity="0.7"/>
+  <path d="M464 250 C520 250, 520 175, 578 175" stroke="url(#ai-flow-light)" stroke-width="2.5"/>
+  <path d="M464 250 C520 250, 520 325, 578 325" stroke="#7638E8" stroke-width="2.5"/>
+  <!-- Input Nodes -->
+  <rect x="86" y="138" width="136" height="84" rx="12" fill="#FBFBFE" stroke="#C7D1E3"/>
+  <circle cx="110" cy="164" r="7" fill="#1F6FEB"/>
+  <rect x="126" y="159" width="74" height="10" rx="4" fill="#11182C"/>
+  <rect x="104" y="186" width="96" height="8" rx="4" fill="#9AA4B8"/>
+
+  <rect x="86" y="278" width="136" height="84" rx="12" fill="#FBFBFE" stroke="#C7D1E3"/>
+  <circle cx="110" cy="304" r="7" fill="#7638E8"/>
+  <rect x="126" y="299" width="74" height="10" rx="4" fill="#11182C"/>
+  <rect x="104" y="326" width="96" height="8" rx="4" fill="#9AA4B8"/>
+  <!-- Central AI Core Node -->
+  <rect x="344" y="196" width="120" height="108" rx="16" fill="#11182C" stroke="url(#ai-flow-light)" stroke-width="2.5"/>
+  <polygon points="404,218 428,232 428,260 404,274 380,260 380,232" fill="#1E293B" stroke="#1F6FEB" stroke-width="2"/>
+  <circle cx="404" cy="246" r="8" fill="#7638E8"/>
+  <rect x="370" y="284" width="68" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.85"/>
+  <!-- Output Nodes -->
+  <rect x="578" y="134" width="142" height="84" rx="12" fill="#FBFBFE" stroke="#C7D1E3"/>
+  <rect x="596" y="154" width="84" height="10" rx="4" fill="#1F6FEB"/>
+  <rect x="596" y="176" width="106" height="8" rx="4" fill="#5F6676" fill-opacity="0.45"/>
+  <rect x="596" y="192" width="72" height="8" rx="4" fill="#5F6676" fill-opacity="0.3"/>
+
+  <rect x="578" y="284" width="142" height="84" rx="12" fill="#FBFBFE" stroke="#C7D1E3"/>
+  <rect x="596" y="304" width="84" height="10" rx="4" fill="#7638E8"/>
+  <rect x="596" y="326" width="106" height="8" rx="4" fill="#5F6676" fill-opacity="0.45"/>
+  <rect x="596" y="342" width="72" height="8" rx="4" fill="#5F6676" fill-opacity="0.3"/>
+</svg>

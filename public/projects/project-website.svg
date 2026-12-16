@@ -1,0 +1,51 @@
+<svg width="800" height="500" viewBox="0 0 800 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-w" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050510"/>
+      <stop offset="100%" stop-color="#0A1020"/>
+    </linearGradient>
+    <linearGradient id="accent-w" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00E5FF"/>
+      <stop offset="50%" stop-color="#3882F6"/>
+      <stop offset="100%" stop-color="#885CF6"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg-w)"/>
+  <circle cx="650" cy="90" r="160" fill="#00E5FF" fill-opacity="0.08"/>
+  <circle cx="140" cy="410" r="150" fill="#885CF6" fill-opacity="0.09"/>
+  <!-- Browser Window -->
+  <rect x="44" y="38" width="712" height="424" rx="16" fill="#0A1020" stroke="#00E5FF" stroke-opacity="0.24" stroke-width="1.5"/>
+  <rect x="44" y="38" width="712" height="40" rx="16" fill="#10182A"/>
+  <circle cx="72" cy="58" r="5" fill="#00E5FF" fill-opacity="0.7"/>
+  <circle cx="90" cy="58" r="5" fill="#3882F6" fill-opacity="0.7"/>
+  <circle cx="108" cy="58" r="5" fill="#885CF6" fill-opacity="0.7"/>
+  <rect x="240" y="49" width="320" height="18" rx="9" fill="#050510" stroke="#00E5FF" stroke-opacity="0.18"/>
+  <!-- Hero Strip Inside Browser -->
+  <rect x="76" y="102" width="360" height="14" rx="7" fill="#00E5FF" fill-opacity="0.22"/>
+  <rect x="76" y="132" width="420" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.9"/>
+  <rect x="76" y="170" width="310" height="20" rx="6" fill="url(#accent-w)" fill-opacity="0.85"/>
+  <rect x="76" y="208" width="370" height="10" rx="5" fill="#A7B0C0" fill-opacity="0.35"/>
+  <rect x="76" y="226" width="290" height="10" rx="5" fill="#A7B0C0" fill-opacity="0.25"/>
+  <rect x="76" y="256" width="136" height="36" rx="8" fill="#3882F6"/>
+  <rect x="224" y="256" width="124" height="36" rx="8" fill="#10182A" stroke="#00E5FF" stroke-opacity="0.45"/>
+  <!-- Right Visual Panel -->
+  <rect x="520" y="104" width="204" height="190" rx="14" fill="#10182A" stroke="#885CF6" stroke-opacity="0.32"/>
+  <polygon points="622,126 686,162 686,236 622,272 558,236 558,162" fill="#050510" stroke="#00E5FF" stroke-width="2"/>
+  <polygon points="622,148 666,174 666,224 622,250 578,224 578,174" fill="#3882F6" fill-opacity="0.18" stroke="#885CF6" stroke-width="1.5"/>
+  <circle cx="622" cy="199" r="14" fill="#00E5FF" fill-opacity="0.85"/>
+  <!-- Bottom Feature Cards -->
+  <rect x="76" y="324" width="204" height="110" rx="12" fill="#10182A" stroke="#00E5FF" stroke-opacity="0.22"/>
+  <rect x="96" y="346" width="36" height="36" rx="8" fill="#00E5FF" fill-opacity="0.16"/>
+  <rect x="96" y="394" width="140" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.75"/>
+  <rect x="96" y="412" width="110" height="8" rx="4" fill="#A7B0C0" fill-opacity="0.35"/>
+
+  <rect x="298" y="324" width="204" height="110" rx="12" fill="#10182A" stroke="#3882F6" stroke-opacity="0.25"/>
+  <rect x="318" y="346" width="36" height="36" rx="8" fill="#3882F6" fill-opacity="0.2"/>
+  <rect x="318" y="394" width="140" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.75"/>
+  <rect x="318" y="412" width="110" height="8" rx="4" fill="#A7B0C0" fill-opacity="0.35"/>
+
+  <rect x="520" y="324" width="204" height="110" rx="12" fill="#10182A" stroke="#885CF6" stroke-opacity="0.28"/>
+  <rect x="540" y="346" width="36" height="36" rx="8" fill="#885CF6" fill-opacity="0.2"/>
+  <rect x="540" y="394" width="140" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.75"/>
+  <rect x="540" y="412" width="110" height="8" rx="4" fill="#A7B0C0" fill-opacity="0.35"/>
+</svg>

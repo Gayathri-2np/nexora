@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+:root {
+  --nexora-bg-page: #fbfbfe;
+  --nexora-bg-tint: #eff3fa;
+  --nexora-bg-card: #ffffff;
+  --nexora-bg-navy: #11182c;
+  --nexora-bg-footer: #0a0f1e;
+
+  --nexora-primary: #1f6feb;
+  --nexora-primary-hover: #195cc6;
+  --nexora-violet: #7638e8;
+
+  --nexora-text-primary: #11182c;
+  --nexora-text-secondary: #2a3348;
+  --nexora-text-muted: #5f6676;
+
+  --nexora-badge-bg: #dce9fc;
+  --nexora-badge-text: #1e488f;
+
+  --nexora-border: #dce2ee;
+  --nexora-border-strong: #c7d1e3;
+
+  --background: var(--nexora-bg-page);
+  --foreground: var(--nexora-text-primary);
+}
+
+@theme inline {
+  --color-background: var(--nexora-bg-page);
+  --color-surface-tint: var(--nexora-bg-tint);
+  --color-card-bg: var(--nexora-bg-card);
+  --color-foreground: var(--nexora-text-primary);
+  --color-muted-foreground: var(--nexora-text-muted);
+  --color-brand-primary: var(--nexora-primary);
+  --color-brand-violet: var(--nexora-violet);
+
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--nexora-bg-page);
+  color: var(--nexora-text-primary);
+}
+
+body {
+  background-color: var(--nexora-bg-page);
+  color: var(--nexora-text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+}
+
+::selection {
+  background: rgba(31, 111, 235, 0.16);
+  color: #11182c;
+}
+
+/* Clean Corporate Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #eff3fa;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c7d1e3;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #1f6feb;
+}
+
+/* Primary Brand Gradient Helpers */
+.brand-gradient-text {
+  background: linear-gradient(90deg, #1f6feb 0%, #7638e8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.brand-gradient-bg {
+  background: linear-gradient(90deg, #1f6feb 0%, #7638e8 100%);
+}
+
+/* Reference-Inspired Interactive Glow Card */
+.glow-card {
+  position: relative;
+  background-color: #ffffff;
+  border: 1px solid var(--nexora-border);
+  border-radius: 0.875rem;
+  box-shadow: 0 18px 40px -24px rgba(17, 24, 44, 0.22);
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.glow-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(31, 111, 235, 0.11),
+    transparent 70%
+  );
+  transition: opacity 0.3s ease;
+}
+
+.glow-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 14%;
+  right: 14%;
+  height: 2px;
+  border-radius: 9999px;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, #1f6feb, transparent);
+  transition: opacity 0.3s ease;
+}
+
+.glow-card:hover,
+.glow-card[data-glow="on"] {
+  border-color: rgba(31, 111, 235, 0.45);
+  box-shadow:
+    0 22px 46px -20px rgba(17, 24, 44, 0.28),
+    0 0 0 1px rgba(31, 111, 235, 0.14);
+}
+
+.glow-card:hover::before,
+.glow-card[data-glow="on"]::before,
+.glow-card:hover::after,
+.glow-card[data-glow="on"]::after {
+  opacity: 1;
+}
+
+.glow-card-dark {
+  background-color: #11182c;
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 52px -20px rgba(10, 15, 30, 0.55);
+}
+
+.glow-card-dark::before {
+  background: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.12),
+    transparent 70%
+  );
+}
+
+.glow-card-dark:hover,
+.glow-card-dark[data-glow="on"] {
+  border-color: rgba(31, 111, 235, 0.6);
+  box-shadow: 0 26px 56px -18px rgba(10, 15, 30, 0.7);
+}

@@ -1,0 +1,20 @@
+<svg width="200" height="48" viewBox="0 0 200 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="nexora-grad-1" x1="4" y1="6" x2="44" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00E5FF"/>
+      <stop offset="50%" stop-color="#3882F6"/>
+      <stop offset="100%" stop-color="#885CF6"/>
+    </linearGradient>
+    <linearGradient id="nexora-grad-2" x1="8" y1="38" x2="40" y2="10" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#885CF6"/>
+      <stop offset="100%" stop-color="#00E5FF"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="42" height="42" rx="10" fill="#0A1020" stroke="url(#nexora-grad-1)" stroke-width="1.5"/>
+  <path d="M14 33V15L24 26L34 15V33" stroke="url(#nexora-grad-1)" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M14 15L34 33" stroke="url(#nexora-grad-2)" stroke-width="2" stroke-linecap="round" stroke-opacity="0.75"/>
+  <circle cx="14" cy="15" r="2.2" fill="#00E5FF"/>
+  <circle cx="34" cy="15" r="2.2" fill="#885CF6"/>
+  <circle cx="34" cy="33" r="2.2" fill="#00E5FF"/>
+  <text x="56" y="30" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="22" letter-spacing="2.5">NEXORA</text>
+</svg>

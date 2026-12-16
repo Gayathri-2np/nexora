@@ -1,0 +1,23 @@
+<svg width="640" height="480" viewBox="0 0 640 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="core-a" x1="120" y1="80" x2="520" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00E5FF"/>
+      <stop offset="50%" stop-color="#3882F6"/>
+      <stop offset="100%" stop-color="#885CF6"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" rx="24" fill="#0A1020"/>
+  <circle cx="320" cy="240" r="170" stroke="#00E5FF" stroke-opacity="0.14" stroke-dasharray="6 8"/>
+  <circle cx="320" cy="240" r="120" stroke="#885CF6" stroke-opacity="0.22"/>
+  <polygon points="320,86 452,162 452,318 320,394 188,318 188,162" fill="#10182A" fill-opacity="0.82" stroke="url(#core-a)" stroke-width="2"/>
+  <polygon points="320,136 408,187 408,293 320,344 232,293 232,187" fill="#050510" stroke="#00E5FF" stroke-opacity="0.5" stroke-width="1.5"/>
+  <path d="M320 86 V136 M452 162 L408 187 M452 318 L408 293 M320 394 V344 M188 318 L232 293 M188 162 L232 187" stroke="#3882F6" stroke-opacity="0.6" stroke-width="1.5"/>
+  <circle cx="320" cy="240" r="34" fill="url(#core-a)" fill-opacity="0.2" stroke="#00E5FF" stroke-width="2"/>
+  <circle cx="320" cy="240" r="10" fill="#00E5FF"/>
+  <circle cx="320" cy="86" r="6" fill="#00E5FF"/>
+  <circle cx="452" cy="162" r="6" fill="#3882F6"/>
+  <circle cx="452" cy="318" r="6" fill="#885CF6"/>
+  <circle cx="320" cy="394" r="6" fill="#00E5FF"/>
+  <circle cx="188" cy="318" r="6" fill="#3882F6"/>
+  <circle cx="188" cy="162" r="6" fill="#885CF6"/>
+</svg>
