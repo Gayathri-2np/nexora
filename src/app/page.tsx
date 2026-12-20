@@ -1,4 +1,5 @@
 import React from "react";
+import { getHomeData } from "@/lib/backend/content-store";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { CompanyIntroSection } from "@/components/sections/CompanyIntroSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
@@ -10,13 +11,20 @@ import { LearningPlatformSection } from "@/components/sections/LearningPlatformS
 import { WhyChooseSection } from "@/components/sections/WhyChooseSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const data = await getHomeData();
+
   return (
     <>
-      <HeroSection />
-      <CompanyIntroSection surface="tint" />
-      <ServicesSection surface="white" />
-      <SolutionsSection expandable surface="tint" />
+      <HeroSection content={data.hero} />
+      <CompanyIntroSection
+        surface="tint"
+        heading={data.aboutIntro.heading}
+        description={data.aboutIntro.description}
+        highlights={data.aboutIntro.highlights}
+      />
+      <ServicesSection surface="white" items={data.services} />
+      <SolutionsSection expandable surface="tint" items={data.solutions} />
       <TechStackSection surface="white" />
       <ProjectsSection surface="tint" />
       <TeamSection surface="white" />

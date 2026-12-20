@@ -16,6 +16,8 @@ import {
   type LearningProgram,
 } from "@/data/learning";
 import { SITE_CONFIG } from "@/data/site";
+import { SERVICES_DATA } from "@/data/services";
+import { SOLUTIONS_DATA } from "@/data/solutions";
 import { slugify } from "@/lib/utils";
 
 export interface TechnologyItemRecord {
@@ -394,6 +396,8 @@ export function getBackendOverview() {
     name: SITE_CONFIG.name,
     tagline: SITE_CONFIG.tagline,
     counts: {
+      services: SERVICES_DATA.length,
+      solutions: SOLUTIONS_DATA.length,
       technologyCategories: TECHNOLOGIES_DATA.length,
       technologies: technologies.length,
       projects: PROJECTS_DATA.length,
@@ -402,6 +406,12 @@ export function getBackendOverview() {
     },
     routes: {
       pages: {
+        home: "/",
+        about: "/about",
+        services: "/services",
+        serviceDetail: "/services/[slug]",
+        solutions: "/solutions",
+        solutionDetail: "/solutions/[slug]",
         technologies: "/technologies",
         technologyDetail: "/technologies/[slug]",
         projects: "/projects",
@@ -410,10 +420,20 @@ export function getBackendOverview() {
         teamDetail: "/team/[id]",
         learning: "/learning",
         learningDetail: "/learning/[slug]",
+        contact: "/contact",
+        quote: "/quote",
+        status: "/status",
       },
       api: {
+        directory: "/api",
         health: "/api/health",
         overview: "/api/overview",
+        home: "/api/home",
+        about: "/api/about",
+        services: "/api/services",
+        serviceDetail: "/api/services/[slug]",
+        solutions: "/api/solutions",
+        solutionDetail: "/api/solutions/[slug]",
         technologies: "/api/technologies",
         technologyDetail: "/api/technologies/[slug]",
         projects: "/api/projects",
@@ -422,6 +442,12 @@ export function getBackendOverview() {
         teamDetail: "/api/team/[id]",
         learning: "/api/learning",
         learningDetail: "/api/learning/[slug]",
+        contact: "/api/contact",
+        contactDetail: "/api/contact/[id]",
+        quotes: "/api/quotes",
+        quoteDetail: "/api/quotes/[id]",
+        inquiries: "/api/inquiries",
+        inquiryStatus: "/api/inquiries/status",
       },
     },
   };

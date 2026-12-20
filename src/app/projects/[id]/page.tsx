@@ -146,7 +146,7 @@ export default async function ProjectDetailPage({
 
                   <div className="pt-4 border-t border-[#DCE2EE] flex flex-wrap items-center gap-3">
                     <Link
-                      href={`/contact?service=${encodeURIComponent(project.category)}`}
+                      href={`/quote?service=${encodeURIComponent(project.category)}`}
                       className={cn(
                         buttonVariants({ variant: "gradient", size: "default" })
                       )}
