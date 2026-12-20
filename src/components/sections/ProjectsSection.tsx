@@ -381,7 +381,7 @@ export function ProjectsSection({
                       Open Full Page
                     </Link>
                     <Link
-                      href={`/contact?service=${encodeURIComponent(activeProject.category)}`}
+                      href={`/quote?service=${encodeURIComponent(activeProject.category)}`}
                       onClick={() => setActiveProject(null)}
                       className={cn(
                         buttonVariants({ variant: "gradient", size: "sm" })

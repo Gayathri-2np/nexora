@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, Suspense } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
   Phone,
@@ -11,50 +12,39 @@ import {
   AlertCircle,
   Info,
   RotateCcw,
+  Loader2,
+  Copy,
+  Check,
+  ArrowRight,
 } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site";
+import {
+  SERVICE_OPTIONS,
+  BUDGET_OPTIONS,
+  INQUIRY_STATUS_LABELS,
+  matchOption,
+  validateContactInput,
+  type ContactSubmissionInput,
+  type InquiryStatus,
+} from "@/lib/inquiries";
 import { Reveal } from "@/components/ui/motion";
 import { SectionHeader } from "@/components/ui/section-header";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Input, Textarea, Select } from "@/components/ui/form-controls";
 import { Badge } from "@/components/ui/badge";
 import { GlowCard } from "@/components/ui/glow-card";
 import { cn } from "@/lib/utils";
 
-interface FormValues {
-  fullName: string;
-  email: string;
-  phone: string;
-  companyName: string;
-  serviceRequired: string;
-  projectBudget: string;
-  projectDescription: string;
+type FormErrors = Partial<Record<string, string>>;
+
+interface SubmittedContactResult {
+  referenceCode: string;
+  status: InquiryStatus;
+  createdAt: string;
+  data: Omit<ContactSubmissionInput, "website">;
 }
 
-type FormErrors = Partial<Record<keyof FormValues, string>>;
-
-const SERVICE_OPTIONS = [
-  "Software Development",
-  "IT Services",
-  "Events & Innovation",
-  "AI & Emerging Technologies",
-  "Business Websites",
-  "Web Applications",
-  "Learning Management Systems",
-  "Custom Enterprise Software",
-  "AI-Powered Applications",
-  "Business Automation Systems",
-];
-
-const BUDGET_OPTIONS = [
-  "Under $2,500 (Discovery / MVP)",
-  "$2,500 – $7,500 (Standard Web / App)",
-  "$7,500 – $20,000 (Custom Platform / AI)",
-  "$20,000+ (Enterprise Architecture)",
-  "To Be Discussed",
-];
-
-const INITIAL_FORM: FormValues = {
+const INITIAL_FORM: ContactSubmissionInput = {
   fullName: "",
   email: "",
   phone: "",
@@ -62,15 +52,13 @@ const INITIAL_FORM: FormValues = {
   serviceRequired: "",
   projectBudget: "",
   projectDescription: "",
+  website: "",
 };
 
 function ContactFormInner() {
   const searchParams = useSearchParams();
   const prefilledParam = searchParams.get("service") ?? "";
-  const matchedService =
-    SERVICE_OPTIONS.find(
-      (opt) => opt.toLowerCase() === prefilledParam.toLowerCase()
-    ) ?? "";
+  const matchedService = matchOption(prefilledParam, SERVICE_OPTIONS);
 
   return (
     <ContactFormBody
@@ -81,140 +69,212 @@ function ContactFormInner() {
 }
 
 function ContactFormBody({ initialService }: { initialService: string }) {
-  const [values, setValues] = useState<FormValues>({
+  const [values, setValues] = useState<ContactSubmissionInput>({
     ...INITIAL_FORM,
     serviceRequired: initialService,
   });
   const [errors, setErrors] = useState<FormErrors>({});
-  const [submittedPreview, setSubmittedPreview] = useState<FormValues | null>(
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [submitted, setSubmitted] = useState<SubmittedContactResult | null>(
     null
   );
 
-  const validate = (data: FormValues): FormErrors => {
-    const nextErrors: FormErrors = {};
-
-    if (!data.fullName.trim() || data.fullName.trim().length < 2) {
-      nextErrors.fullName = "Please enter your full name (at least 2 characters).";
-    }
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!data.email.trim() || !emailRegex.test(data.email.trim())) {
-      nextErrors.email = "Please enter a valid email address.";
-    }
-
-    const phoneDigits = data.phone.replace(/[^\d]/g, "");
-    if (!data.phone.trim() || phoneDigits.length < 7) {
-      nextErrors.phone = "Please enter a valid phone number (at least 7 digits).";
-    }
-
-    if (!data.companyName.trim()) {
-      nextErrors.companyName = "Please enter your company or organization name.";
-    }
-
-    if (!data.serviceRequired) {
-      nextErrors.serviceRequired = "Please select the service you require.";
-    }
-
-    if (!data.projectBudget) {
-      nextErrors.projectBudget = "Please select an estimated project budget.";
-    }
-
-    if (
-      !data.projectDescription.trim() ||
-      data.projectDescription.trim().length < 15
-    ) {
-      nextErrors.projectDescription =
-        "Please describe your project requirements (at least 15 characters).";
-    }
-
-    return nextErrors;
-  };
-
-  const handleChange = (field: keyof FormValues, value: string) => {
+  const handleChange = (field: keyof ContactSubmissionInput, value: string) => {
     setValues((prev) => ({ ...prev, [field]: value }));
     if (errors[field]) {
       setErrors((prev) => ({ ...prev, [field]: undefined }));
     }
+    if (submitError) setSubmitError(null);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleCopyRef = async () => {
+    if (!submitted) return;
+    try {
+      await navigator.clipboard.writeText(submitted.referenceCode);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const validationErrors = validate(values);
-    if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
+    setSubmitError(null);
+
+    const validation = validateContactInput(values);
+    if (!validation.success) {
+      setErrors(validation.errors);
       return;
     }
 
-    // Frontend-only demonstration state: no backend API or email transmission.
     setErrors({});
-    setSubmittedPreview(values);
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      });
+
+      const payload = (await response.json()) as {
+        success?: boolean;
+        error?: string;
+        errors?: Record<string, string>;
+        referenceCode?: string;
+        status?: InquiryStatus;
+        createdAt?: string;
+        data?: Omit<ContactSubmissionInput, "website">;
+      };
+
+      if (!response.ok || !payload.success) {
+        if (payload.errors) {
+          setErrors(payload.errors);
+        }
+        setSubmitError(
+          payload.error ||
+            "Could not submit your enquiry right now. Please try again."
+        );
+        return;
+      }
+
+      setSubmitted({
+        referenceCode: payload.referenceCode ?? "NX-C-RECEIVED",
+        status: payload.status ?? "new",
+        createdAt: payload.createdAt ?? new Date().toISOString(),
+        data: payload.data ?? {
+          fullName: values.fullName,
+          email: values.email,
+          phone: values.phone,
+          companyName: values.companyName,
+          serviceRequired: values.serviceRequired,
+          projectBudget: values.projectBudget,
+          projectDescription: values.projectDescription,
+        },
+      });
+    } catch {
+      setSubmitError(
+        "Network error while sending your enquiry. Please check your connection and try again."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleReset = () => {
-    setSubmittedPreview(null);
+    setSubmitted(null);
     setValues(INITIAL_FORM);
     setErrors({});
+    setSubmitError(null);
+    setCopied(false);
   };
 
   return (
     <GlowCard className="p-6 sm:p-8 lg:p-10">
-      {submittedPreview ? (
+      {submitted ? (
         <div className="space-y-6 py-2">
           <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#DCE9FC] text-[#1F6FEB]">
             <CheckCircle2 className="w-7 h-7" />
           </div>
 
           <div className="space-y-2">
-            <Badge variant="blue" className="font-mono uppercase text-[11px]">
-              Frontend Demonstration Preview
-            </Badge>
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge variant="blue" className="font-mono uppercase text-[11px]">
+                Enquiry Received
+              </Badge>
+              <Badge variant="violet" className="font-mono uppercase text-[11px]">
+                Status: {INQUIRY_STATUS_LABELS[submitted.status]}
+              </Badge>
+            </div>
             <h3 className="font-display text-2xl font-bold text-[#11182C]">
-              Enquiry Validated Locally
+              Thank You, {submitted.data.fullName}.
             </h3>
             <p className="text-sm text-[#5F6676] leading-relaxed">
-              This is a frontend-only demonstration state. Your form passed all
-              client-side validation checks, and no enquiry has been transmitted
-              to a backend server or email service yet.
+              Your project enquiry has been saved securely. Keep your reference
+              code handy to check the status anytime with your email address.
             </p>
+          </div>
+
+          <div className="rounded-xl bg-[#EFF3FA] border border-[#1F6FEB]/25 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p className="text-[11px] font-mono uppercase tracking-wider text-[#5F6676]">
+                Your Enquiry Reference Code
+              </p>
+              <p className="font-mono text-xl font-bold text-[#11182C] mt-0.5">
+                {submitted.referenceCode}
+              </p>
+            </div>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={handleCopyRef}
+            >
+              {copied ? (
+                <>
+                  <Check className="w-4 h-4 text-emerald-600" />
+                  <span>Copied</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="w-4 h-4" />
+                  <span>Copy Code</span>
+                </>
+              )}
+            </Button>
           </div>
 
           <div className="rounded-xl bg-[#FBFBFE] border border-[#DCE2EE] p-5 space-y-2.5 text-sm">
             <div className="flex justify-between gap-4 border-b border-[#DCE2EE] pb-2">
               <span className="text-[#5F6676]">Full Name</span>
               <span className="text-[#11182C] font-semibold text-right">
-                {submittedPreview.fullName}
+                {submitted.data.fullName}
               </span>
             </div>
             <div className="flex justify-between gap-4 border-b border-[#DCE2EE] pb-2">
               <span className="text-[#5F6676]">Email</span>
               <span className="text-[#11182C] font-semibold text-right">
-                {submittedPreview.email}
+                {submitted.data.email}
               </span>
             </div>
             <div className="flex justify-between gap-4 border-b border-[#DCE2EE] pb-2">
               <span className="text-[#5F6676]">Company</span>
               <span className="text-[#11182C] font-semibold text-right">
-                {submittedPreview.companyName}
+                {submitted.data.companyName}
               </span>
             </div>
             <div className="flex justify-between gap-4 border-b border-[#DCE2EE] pb-2">
               <span className="text-[#5F6676]">Service</span>
               <span className="text-[#1F6FEB] font-semibold text-right">
-                {submittedPreview.serviceRequired}
+                {submitted.data.serviceRequired}
               </span>
             </div>
             <div className="flex justify-between gap-4">
               <span className="text-[#5F6676]">Budget Range</span>
               <span className="text-[#11182C] font-semibold text-right">
-                {submittedPreview.projectBudget}
+                {submitted.data.projectBudget}
               </span>
             </div>
           </div>
 
-          <Button type="button" variant="outline" onClick={handleReset}>
-            <RotateCcw className="w-4 h-4" />
-            <span>Submit Another Demo Enquiry</span>
-          </Button>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              href={`/status?ref=${encodeURIComponent(submitted.referenceCode)}&email=${encodeURIComponent(submitted.data.email)}`}
+              className={cn(
+                buttonVariants({ variant: "gradient", size: "default" })
+              )}
+            >
+              <span>Track Enquiry Status</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Button type="button" variant="outline" onClick={handleReset}>
+              <RotateCcw className="w-4 h-4" />
+              <span>Submit Another Enquiry</span>
+            </Button>
+          </div>
         </div>
       ) : (
         <form
@@ -223,13 +283,40 @@ function ContactFormBody({ initialService }: { initialService: string }) {
           suppressHydrationWarning
           className="space-y-5"
         >
-          <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#DCE2EE]">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#DCE2EE]">
             <h3 className="font-display text-xl font-bold text-[#11182C]">
               Project Enquiry Form
             </h3>
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#1F6FEB]">
-              Frontend Demo Mode
-            </span>
+            <Link
+              href="/quote"
+              className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#1F6FEB] hover:underline"
+            >
+              Need a detailed quote? →
+            </Link>
+          </div>
+
+          {submitError && (
+            <div
+              role="alert"
+              className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 flex items-start gap-2.5"
+            >
+              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+              <span>{submitError}</span>
+            </div>
+          )}
+
+          {/* Honeypot field for basic spam filtering */}
+          <div className="hidden" aria-hidden="true">
+            <label htmlFor="contact-website">Website</label>
+            <input
+              id="contact-website"
+              name="website"
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              value={values.website}
+              onChange={(e) => handleChange("website", e.target.value)}
+            />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -418,13 +505,26 @@ function ContactFormBody({ initialService }: { initialService: string }) {
               type="submit"
               variant="gradient"
               size="lg"
+              disabled={isSubmitting}
               className="w-full sm:w-auto"
             >
-              <Send className="w-4 h-4" />
-              <span>Send Enquiry</span>
+              {isSubmitting ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <span>Sending Enquiry...</span>
+                </>
+              ) : (
+                <>
+                  <Send className="w-4 h-4" />
+                  <span>Send Enquiry</span>
+                </>
+              )}
             </Button>
             <p className="text-xs text-[#5F6676]">
-              Frontend preview form — backend submission connected post-approval.
+              Instant reference code issued on submission.{" "}
+              <Link href="/status" className="text-[#1F6FEB] hover:underline">
+                Track existing enquiry
+              </Link>
             </p>
           </div>
         </form>
