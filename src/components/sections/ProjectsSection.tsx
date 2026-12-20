@@ -1,22 +1,37 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, Eye, X, Layers } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Eye, X, Layers, Search } from "lucide-react";
 import {
   PROJECTS_DATA,
   PROJECT_CATEGORIES,
   type ProjectCategory,
   type ProjectItem,
 } from "@/data/projects";
+import { TECHNOLOGIES_DATA } from "@/data/technologies";
 import { Reveal } from "@/components/ui/motion";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { GlowCard } from "@/components/ui/glow-card";
-import { cn } from "@/lib/utils";
+import { Input } from "@/components/ui/form-controls";
+import { cn, slugify } from "@/lib/utils";
+
+interface ProjectsApiResponse {
+  ok: boolean;
+  data?: {
+    projects: ProjectItem[];
+  };
+}
+
+const KNOWN_TECH_SLUGS = new Set(
+  TECHNOLOGIES_DATA.flatMap((cat) =>
+    cat.items.map((item) => slugify(item.name))
+  )
+);
 
 export function ProjectsSection({
   surface = "tint",
@@ -25,12 +40,58 @@ export function ProjectsSection({
 }) {
   const [selectedCategory, setSelectedCategory] =
     useState<ProjectCategory>("All");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [filteredProjects, setFilteredProjects] =
+    useState<ProjectItem[]>(PROJECTS_DATA);
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
+  const [loading, setLoading] = useState(false);
 
-  const filteredProjects =
-    selectedCategory === "All"
-      ? PROJECTS_DATA
-      : PROJECTS_DATA.filter((p) => p.category === selectedCategory);
+  const isDefault = selectedCategory === "All" && searchQuery.trim() === "";
+
+  useEffect(() => {
+    if (isDefault) return;
+
+    const controller = new AbortController();
+    const params = new URLSearchParams();
+    if (selectedCategory !== "All") {
+      params.set("category", selectedCategory);
+    }
+    if (searchQuery.trim()) {
+      params.set("q", searchQuery.trim());
+    }
+
+    const timer = setTimeout(async () => {
+      setLoading(true);
+      try {
+        const res = await fetch(`/api/projects?${params.toString()}`, {
+          signal: controller.signal,
+        });
+        if (!res.ok) return;
+        const json = (await res.json()) as ProjectsApiResponse;
+        if (json.ok && json.data) {
+          setFilteredProjects(json.data.projects);
+        }
+      } catch (err) {
+        if ((err as Error).name !== "AbortError") {
+          setFilteredProjects(
+            selectedCategory === "All"
+              ? PROJECTS_DATA
+              : PROJECTS_DATA.filter((p) => p.category === selectedCategory)
+          );
+        }
+      } finally {
+        setLoading(false);
+      }
+    }, 180);
+
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [isDefault, selectedCategory, searchQuery]);
+
+  const visibleProjects = isDefault ? PROJECTS_DATA : filteredProjects;
+  const isLoading = !isDefault && loading;
 
   return (
     <section
@@ -49,33 +110,62 @@ export function ProjectsSection({
           />
         </Reveal>
 
-        {/* Category Filter Tabs */}
-        <Reveal delay={0.08} className="mt-8 flex flex-wrap gap-2.5">
-          {PROJECT_CATEGORIES.map((category) => (
-            <button
-              key={category}
-              type="button"
-              suppressHydrationWarning
-              onClick={() => setSelectedCategory(category)}
-              className={cn(
-                "rounded-full px-5 py-2 text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer border",
-                selectedCategory === category
-                  ? "bg-[#1F6FEB] text-white border-[#1F6FEB] shadow-sm"
-                  : "bg-white text-[#2A3348] border-[#DCE2EE] hover:border-[#1F6FEB] hover:text-[#1F6FEB]"
-              )}
-            >
-              {category}
-            </button>
-          ))}
+        {/* Category Filter Tabs + Search */}
+        <Reveal
+          delay={0.08}
+          className="mt-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+        >
+          <div className="flex flex-wrap gap-2.5">
+            {PROJECT_CATEGORIES.map((category) => (
+              <button
+                key={category}
+                type="button"
+                suppressHydrationWarning
+                onClick={() => setSelectedCategory(category)}
+                className={cn(
+                  "rounded-full px-5 py-2 text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer border",
+                  selectedCategory === category
+                    ? "bg-[#1F6FEB] text-white border-[#1F6FEB] shadow-sm"
+                    : "bg-white text-[#2A3348] border-[#DCE2EE] hover:border-[#1F6FEB] hover:text-[#1F6FEB]"
+                )}
+              >
+                {category}
+              </button>
+            ))}
+          </div>
+
+          <div className="relative w-full lg:w-72">
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#5F6676]" />
+            <Input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search projects..."
+              aria-label="Search projects"
+              className="pl-10 bg-white"
+            />
+          </div>
         </Reveal>
 
         {/* Portfolio Grid */}
+        {isLoading ? (
+          <p className="mt-10 text-sm text-[#5F6676]">Filtering projects...</p>
+        ) : visibleProjects.length === 0 ? (
+          <GlowCard className="mt-10 p-8 text-center space-y-2">
+            <p className="font-display text-base font-bold text-[#11182C]">
+              No projects match your filter.
+            </p>
+            <p className="text-sm text-[#5F6676]">
+              Try a different keyword or select All categories.
+            </p>
+          </GlowCard>
+        ) : (
         <motion.div
           layout
           className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8"
         >
           <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project) => (
+            {visibleProjects.map((project) => (
               <motion.article
                 key={project.id}
                 layout
@@ -112,7 +202,9 @@ export function ProjectsSection({
                       </div>
 
                       <h3 className="font-display text-xl sm:text-2xl font-bold text-[#11182C] group-hover:text-[#1F6FEB] transition-colors">
-                        {project.title}
+                        <Link href={`/projects/${project.id}`}>
+                          {project.title}
+                        </Link>
                       </h3>
 
                       <p className="text-sm text-[#5F6676] leading-relaxed">
@@ -120,29 +212,51 @@ export function ProjectsSection({
                       </p>
 
                       <div className="flex flex-wrap gap-2 pt-1">
-                        {project.techStack.map((tech) => (
-                          <span
-                            key={tech}
-                            className="rounded-full bg-[#EFF3FA] border border-[#DCE2EE] px-3 py-1 font-mono text-[11px] font-medium text-[#2A3348]"
-                          >
-                            {tech}
-                          </span>
-                        ))}
+                        {project.techStack.map((tech) => {
+                          const techSlug = slugify(tech);
+                          return KNOWN_TECH_SLUGS.has(techSlug) ? (
+                            <Link
+                              key={tech}
+                              href={`/technologies/${techSlug}`}
+                              className="rounded-full bg-[#EFF3FA] border border-[#DCE2EE] px-3 py-1 font-mono text-[11px] font-medium text-[#2A3348] hover:border-[#1F6FEB] hover:text-[#1F6FEB] transition-colors"
+                            >
+                              {tech}
+                            </Link>
+                          ) : (
+                            <span
+                              key={tech}
+                              className="rounded-full bg-[#EFF3FA] border border-[#DCE2EE] px-3 py-1 font-mono text-[11px] font-medium text-[#5F6676]"
+                            >
+                              {tech}
+                            </span>
+                          );
+                        })}
                       </div>
                     </div>
                   </div>
 
                   {/* Action Footer */}
                   <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-4 border-t border-[#DCE2EE] flex flex-wrap items-center justify-between gap-3">
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      onClick={() => setActiveProject(project)}
-                    >
-                      <Eye className="w-4 h-4" />
-                      <span>View Project</span>
-                    </Button>
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <Link
+                        href={`/projects/${project.id}`}
+                        className={cn(
+                          buttonVariants({ variant: "gradient", size: "sm" })
+                        )}
+                      >
+                        <span>Full Details</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setActiveProject(project)}
+                      >
+                        <Eye className="w-4 h-4" />
+                        <span>Quick Preview</span>
+                      </Button>
+                    </div>
 
                     {project.externalUrl && (
                       <a
@@ -161,6 +275,7 @@ export function ProjectsSection({
             ))}
           </AnimatePresence>
         </motion.div>
+        )}
       </div>
 
       {/* Project Architecture Preview Modal */}
@@ -255,13 +370,26 @@ export function ProjectsSection({
                     </span>
                   )}
 
-                  <Link
-                    href={`/contact?service=${encodeURIComponent(activeProject.category)}`}
-                    onClick={() => setActiveProject(null)}
-                    className={cn(buttonVariants({ variant: "gradient", size: "sm" }))}
-                  >
-                    Request Similar Build
-                  </Link>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <Link
+                      href={`/projects/${activeProject.id}`}
+                      onClick={() => setActiveProject(null)}
+                      className={cn(
+                        buttonVariants({ variant: "outline", size: "sm" })
+                      )}
+                    >
+                      Open Full Page
+                    </Link>
+                    <Link
+                      href={`/contact?service=${encodeURIComponent(activeProject.category)}`}
+                      onClick={() => setActiveProject(null)}
+                      className={cn(
+                        buttonVariants({ variant: "gradient", size: "sm" })
+                      )}
+                    >
+                      Request Similar Build
+                    </Link>
+                  </div>
                 </div>
               </div>
             </motion.div>

@@ -2,7 +2,9 @@
 
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
+  ArrowRight,
   ArrowUpRight,
   GraduationCap,
   Sparkles,
@@ -10,11 +12,11 @@ import {
   Presentation,
 } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site";
+import { cn, slugify } from "@/lib/utils";
 import { Reveal } from "@/components/ui/motion";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { GlowCard } from "@/components/ui/glow-card";
-import { cn } from "@/lib/utils";
 
 export function LearningPlatformSection({
   surface = "tint",
@@ -62,28 +64,41 @@ export function LearningPlatformSection({
                   {learningPlatform.highlights.map((item, idx) => {
                     const Icon = highlightIcons[idx % highlightIcons.length];
                     return (
-                      <div
+                      <Link
                         key={item}
-                        className="rounded-xl bg-[#FBFBFE] border border-[#DCE2EE] px-4 py-3 flex items-center gap-3 hover:border-[#7638E8]/40 transition-colors"
+                        href={`/learning/${slugify(item)}`}
+                        className="group rounded-xl bg-[#FBFBFE] border border-[#DCE2EE] px-4 py-3 flex items-center justify-between gap-3 hover:border-[#7638E8]/45 transition-colors"
                       >
-                        <div className="h-9 w-9 rounded-full bg-[#EFE8FD] text-[#7638E8] flex items-center justify-center shrink-0">
-                          <Icon className="w-4 h-4" />
+                        <div className="flex items-center gap-3 min-w-0">
+                          <div className="h-9 w-9 rounded-full bg-[#EFE8FD] text-[#7638E8] flex items-center justify-center shrink-0">
+                            <Icon className="w-4 h-4" />
+                          </div>
+                          <h3 className="font-display text-sm font-bold text-[#11182C] group-hover:text-[#7638E8] transition-colors truncate">
+                            {item}
+                          </h3>
                         </div>
-                        <h3 className="font-display text-sm font-bold text-[#11182C]">
-                          {item}
-                        </h3>
-                      </div>
+                        <ArrowRight className="w-3.5 h-3.5 text-[#7638E8] opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all shrink-0" />
+                      </Link>
                     );
                   })}
                 </div>
 
-                <div className="pt-2">
+                <div className="pt-2 flex flex-wrap items-center gap-3">
+                  <Link
+                    href="/learning"
+                    className={cn(
+                      buttonVariants({ variant: "gradient", size: "lg" })
+                    )}
+                  >
+                    <span>Explore Learning Hub</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
                   <a
                     href={learningPlatform.url}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={cn(
-                      buttonVariants({ variant: "gradient", size: "lg" })
+                      buttonVariants({ variant: "outline", size: "lg" })
                     )}
                   >
                     <span>{learningPlatform.cta}</span>

@@ -13,6 +13,7 @@ export function Footer() {
     { label: "Technologies", href: "/technologies" },
     { label: "Projects", href: "/projects" },
     { label: "Team", href: "/team" },
+    { label: "Learning", href: "/learning" },
     { label: "Contact", href: "/contact" },
   ];
 
@@ -138,10 +139,10 @@ export function Footer() {
               <ul className="space-y-2.5">
                 <li>
                   <Link
-                    href="/#learning"
+                    href="/learning"
                     className="text-sm text-[#DDE3F0] hover:text-white transition-colors"
                   >
-                    NextGen Learners
+                    Learning Hub
                   </Link>
                 </li>
                 <li>

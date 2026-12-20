@@ -60,7 +60,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Technologies", href: "/technologies" },
   { label: "Projects", href: "/projects" },
   { label: "Team", href: "/team" },
-  { label: "Learning", href: "/#learning" },
+  { label: "Learning", href: "/learning" },
   { label: "Contact", href: "/contact" },
 ];
 
