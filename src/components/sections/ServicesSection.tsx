@@ -52,9 +52,11 @@ const ACCENT_STYLES: Record<
 export function ServicesSection({
   showDetailed = false,
   surface = "white",
+  items = SERVICES_DATA,
 }: {
   showDetailed?: boolean;
   surface?: "white" | "tint";
+  items?: ServiceItem[];
 }) {
   return (
     <section
@@ -74,7 +76,7 @@ export function ServicesSection({
         </Reveal>
 
         <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-          {SERVICES_DATA.map((service, index) => {
+          {items.map((service, index) => {
             const Icon = ICON_MAP[service.icon];
             const accent = ACCENT_STYLES[service.accent];
 
@@ -167,7 +169,14 @@ export function ServicesSection({
                     )}
                   </div>
 
-                  <div className="mt-6 pt-4 border-t border-[#DCE2EE] flex items-center justify-between">
+                  <div className="mt-6 pt-4 border-t border-[#DCE2EE] flex flex-wrap items-center justify-between gap-3">
+                    <Link
+                      href={`/services/${service.id}`}
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#11182C] hover:text-[#1F6FEB] transition-colors"
+                    >
+                      <span>View Details</span>
+                      <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </Link>
                     <Link
                       href={`/contact?service=${encodeURIComponent(service.title)}`}
                       className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1F6FEB] hover:text-[#195CC6] transition-colors"
