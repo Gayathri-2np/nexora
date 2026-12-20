@@ -4,6 +4,7 @@ import React from "react";
 import Image from "next/image";
 import { Compass, Eye, HeartHandshake } from "lucide-react";
 import { ABOUT_CONTENT } from "@/data/site";
+import type { AboutDetails } from "@/lib/backend/types";
 import { Reveal } from "@/components/ui/motion";
 import { SectionHeader } from "@/components/ui/section-header";
 import { GlowCard } from "@/components/ui/glow-card";
@@ -11,8 +12,10 @@ import { cn } from "@/lib/utils";
 
 export function AboutSection({
   surface = "tint",
+  content = ABOUT_CONTENT,
 }: {
   surface?: "white" | "tint";
+  content?: AboutDetails;
 }) {
   return (
     <section
@@ -43,7 +46,7 @@ export function AboutSection({
                 eyebrow="Our Purpose"
                 title="Building the Future"
                 highlight="Through Technology."
-                description={ABOUT_CONTENT.description}
+                description={content.description}
                 align="left"
               />
             </Reveal>
@@ -58,7 +61,7 @@ export function AboutSection({
                     Our Mission
                   </h3>
                   <p className="text-sm text-[#5F6676] leading-relaxed">
-                    {ABOUT_CONTENT.mission}
+                    {content.mission}
                   </p>
                 </GlowCard>
               </Reveal>
@@ -72,7 +75,7 @@ export function AboutSection({
                     Our Vision
                   </h3>
                   <p className="text-sm text-[#5F6676] leading-relaxed">
-                    {ABOUT_CONTENT.vision}
+                    {content.vision}
                   </p>
                 </GlowCard>
               </Reveal>
@@ -92,7 +95,7 @@ export function AboutSection({
               </h3>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-              {ABOUT_CONTENT.values.map((val, idx) => (
+              {content.values.map((val, idx) => (
                 <div
                   key={val.title}
                   className="rounded-xl bg-[#FBFBFE] border border-[#DCE2EE] p-4 space-y-2 hover:border-[#1F6FEB]/45 transition-colors"

@@ -11,8 +11,14 @@ import { cn } from "@/lib/utils";
 
 export function CompanyIntroSection({
   surface = "tint",
+  heading = ABOUT_CONTENT.introHeading,
+  description = ABOUT_CONTENT.introDescription,
+  highlights = ABOUT_CONTENT.introHighlights,
 }: {
   surface?: "white" | "tint";
+  heading?: string;
+  description?: string;
+  highlights?: string[];
 }) {
   return (
     <section
@@ -42,14 +48,14 @@ export function CompanyIntroSection({
               About NEXORA
             </p>
             <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#11182C] leading-[1.12]">
-              {ABOUT_CONTENT.introHeading}
+              {heading}
             </h2>
             <p className="text-base sm:text-lg text-[#5F6676] leading-relaxed">
-              {ABOUT_CONTENT.introDescription}
+              {description}
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-              {ABOUT_CONTENT.introHighlights.map((highlight) => (
+              {highlights.map((highlight) => (
                 <div
                   key={highlight}
                   className="flex items-center gap-2.5 rounded-xl bg-white border border-[#DCE2EE] px-4 py-3 text-sm font-semibold text-[#11182C] shadow-xs"

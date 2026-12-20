@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getSolutionsData } from "@/lib/backend/content-store";
 import { PageHero } from "@/components/ui/section-header";
 import { PageShell } from "@/components/ui/motion";
 import { SolutionsSection } from "@/components/sections/SolutionsSection";
@@ -11,28 +12,30 @@ export const metadata: Metadata = {
     "Discover NEXORA digital solutions: Business Websites, Web Applications, Learning Management Systems, Custom Enterprise Software, AI-Powered Applications, and Business Automation Systems.",
 };
 
-export default function SolutionsPage() {
+export default async function SolutionsPage() {
+  const data = await getSolutionsData();
+
   return (
     <PageShell>
       <PageHero
-        eyebrow="Digital Solutions"
-        title="Software Solutions Built for"
-        highlight="Modern Operations."
-        description="Explore modular platforms and tailored digital products built to streamline workflows, elevate brand presence, and integrate practical AI."
+        eyebrow={data.hero.eyebrow}
+        title={data.hero.title}
+        highlight={data.hero.highlight}
+        description={data.hero.description}
       />
 
-      <SolutionsSection expandable={false} surface="tint" />
+      <SolutionsSection expandable={false} surface="tint" items={data.solutions} />
       <WhyChooseSection surface="white" />
 
       <CtaBannerSection
-        eyebrow="Tailored Architecture"
-        title="Need a tailored"
-        highlight="software solution?"
-        description="Share your operational goals and our engineering team will help map out the right architecture."
-        primaryLabel="Start a Project"
-        primaryHref="/contact"
-        secondaryLabel="Explore Technologies"
-        secondaryHref="/technologies"
+        eyebrow={data.cta.eyebrow}
+        title={data.cta.title}
+        highlight={data.cta.highlight}
+        description={data.cta.description}
+        primaryLabel={data.cta.primaryLabel}
+        primaryHref={data.cta.primaryHref}
+        secondaryLabel={data.cta.secondaryLabel}
+        secondaryHref={data.cta.secondaryHref}
         surface="tint"
       />
     </PageShell>

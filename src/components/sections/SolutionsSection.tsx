@@ -40,9 +40,11 @@ const ACCENT_ICON: Record<SolutionItem["accent"], string> = {
 export function SolutionsSection({
   expandable = true,
   surface = "tint",
+  items = SOLUTIONS_DATA,
 }: {
   expandable?: boolean;
   surface?: "white" | "tint";
+  items?: SolutionItem[];
 }) {
   const [selectedSolution, setSelectedSolution] = useState<SolutionItem | null>(
     null
@@ -66,7 +68,7 @@ export function SolutionsSection({
         </Reveal>
 
         <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {SOLUTIONS_DATA.map((solution, idx) => {
+          {items.map((solution, idx) => {
             const Icon = ICON_MAP[solution.icon];
             const iconStyle = ACCENT_ICON[solution.accent];
 
@@ -121,25 +123,41 @@ export function SolutionsSection({
                     )}
                   </div>
 
-                  <div className="mt-5 pt-4 border-t border-[#DCE2EE]">
+                  <div className="mt-5 pt-4 border-t border-[#DCE2EE] flex items-center justify-between gap-3">
                     {expandable ? (
-                      <button
-                        type="button"
-                        suppressHydrationWarning
-                        onClick={() => setSelectedSolution(solution)}
-                        className="inline-flex items-center gap-2 text-sm font-semibold text-[#1F6FEB] hover:text-[#195CC6] transition-colors cursor-pointer"
-                      >
-                        <span>Explore More</span>
-                        <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                      </button>
+                      <>
+                        <button
+                          type="button"
+                          suppressHydrationWarning
+                          onClick={() => setSelectedSolution(solution)}
+                          className="inline-flex items-center gap-2 text-sm font-semibold text-[#1F6FEB] hover:text-[#195CC6] transition-colors cursor-pointer"
+                        >
+                          <span>Quick View</span>
+                          <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                        </button>
+                        <Link
+                          href={`/solutions/${solution.id}`}
+                          className="text-xs font-semibold text-[#5F6676] hover:text-[#1F6FEB] transition-colors"
+                        >
+                          Full Page
+                        </Link>
+                      </>
                     ) : (
-                      <Link
-                        href={`/quote?service=${encodeURIComponent(solution.title)}`}
-                        className="inline-flex items-center gap-2 text-sm font-semibold text-[#1F6FEB] hover:text-[#195CC6] transition-colors"
-                      >
-                        <span>Request This Solution</span>
-                        <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                      </Link>
+                      <>
+                        <Link
+                          href={`/solutions/${solution.id}`}
+                          className="inline-flex items-center gap-2 text-sm font-semibold text-[#1F6FEB] hover:text-[#195CC6] transition-colors"
+                        >
+                          <span>View Solution</span>
+                          <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                        </Link>
+                        <Link
+                          href={`/quote?service=${encodeURIComponent(solution.title)}`}
+                          className="text-xs font-semibold text-[#5F6676] hover:text-[#1F6FEB] transition-colors"
+                        >
+                          Request
+                        </Link>
+                      </>
                     )}
                   </div>
                 </GlowCard>
@@ -219,6 +237,16 @@ export function SolutionsSection({
                 >
                   Close
                 </button>
+                <Link
+                  href={`/solutions/${selectedSolution.id}`}
+                  onClick={() => setSelectedSolution(null)}
+                  className={cn(
+                    buttonVariants({ variant: "outline", size: "default" }),
+                    "w-full sm:w-auto"
+                  )}
+                >
+                  <span>Full Details</span>
+                </Link>
                 <Link
                   href={`/quote?service=${encodeURIComponent(selectedSolution.title)}`}
                   onClick={() => setSelectedSolution(null)}
