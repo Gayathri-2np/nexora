@@ -78,7 +78,7 @@ export function Navbar() {
           {/* RIGHT: CTA + Mobile Menu Toggle */}
           <div className="flex items-center gap-2.5 shrink-0">
             <Link
-              href="/contact"
+              href="/quote"
               className={cn(
                 buttonVariants({ variant: "gradient", size: "sm" }),
                 "hidden sm:inline-flex h-10 px-5 text-[13.5px]"
@@ -137,7 +137,7 @@ export function Navbar() {
                 })}
                 <div className="pt-3 mt-2 border-t border-[#DCE2EE]">
                   <Link
-                    href="/contact"
+                    href="/quote"
                     onClick={() => setOpenForPath(null)}
                     className={cn(
                       buttonVariants({ variant: "gradient", size: "default" }),

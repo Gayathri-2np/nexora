@@ -256,7 +256,7 @@ export function ProjectsSection({
                   )}
 
                   <Link
-                    href={`/contact?service=${encodeURIComponent(activeProject.category)}`}
+                    href={`/quote?service=${encodeURIComponent(activeProject.category)}`}
                     onClick={() => setActiveProject(null)}
                     className={cn(buttonVariants({ variant: "gradient", size: "sm" }))}
                   >

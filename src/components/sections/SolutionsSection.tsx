@@ -134,7 +134,7 @@ export function SolutionsSection({
                       </button>
                     ) : (
                       <Link
-                        href={`/contact?service=${encodeURIComponent(solution.title)}`}
+                        href={`/quote?service=${encodeURIComponent(solution.title)}`}
                         className="inline-flex items-center gap-2 text-sm font-semibold text-[#1F6FEB] hover:text-[#195CC6] transition-colors"
                       >
                         <span>Request This Solution</span>
@@ -220,7 +220,7 @@ export function SolutionsSection({
                   Close
                 </button>
                 <Link
-                  href={`/contact?service=${encodeURIComponent(selectedSolution.title)}`}
+                  href={`/quote?service=${encodeURIComponent(selectedSolution.title)}`}
                   onClick={() => setSelectedSolution(null)}
                   className={cn(
                     buttonVariants({ variant: "gradient", size: "default" }),

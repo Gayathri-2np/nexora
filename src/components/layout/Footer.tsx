@@ -14,6 +14,8 @@ export function Footer() {
     { label: "Projects", href: "/projects" },
     { label: "Team", href: "/team" },
     { label: "Contact", href: "/contact" },
+    { label: "Get a Quote", href: "/quote" },
+    { label: "Track Enquiry", href: "/status" },
   ];
 
   const serviceLinks = [

@@ -16,7 +16,7 @@ export default function ContactPage() {
         eyebrow="Get In Touch"
         title="Start Your Digital Project"
         highlight="With NEXORA."
-        description="Share your project scope, preferred service, and goals using our interactive frontend enquiry preview."
+        description="Share your project scope, preferred service, and goals. Your enquiry is logged directly in our backend with an instant reference code."
       />
 
       <ContactSection surface="tint" />
